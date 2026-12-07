@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import "./Header.css";
 
-// Preserve the original logo asset and navigation destinations.
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.app.accuChat";
 const MESSAGE = "Visit our AccuChat App on Google Play for Smarter Team Communication, Task Tracking, and Secure Collaboration";
@@ -52,7 +51,6 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState(null);
   const [scrolled, setScrolled] = useState(false);
-  // A brief grace period makes desktop hover menus easy to enter and click.
   const menuCloseTimer = useRef(null);
   const submenuCloseTimer = useRef(null);
 
@@ -114,9 +112,6 @@ export default function Header() {
     event.preventDefault();
     closeAll();
   };
-  // This homepage has a large GSAP 3D hero above the demo form.
-  // Prefer the outer demo section (headline + form) over the form element alone.
-  // Both IDs are supported so this remains compatible with older Home.jsx files.
   const scrollToDemo = (behavior = "smooth") => {
     const target = document.getElementById("demo-info") || document.getElementById("EnquiryForm");
     if (!target) return false;
@@ -132,14 +127,11 @@ export default function Header() {
     closeAll();
     if (location.pathname === "/") {
       event.preventDefault();
-      // Push the hash through React Router; same-hash clicks still scroll.
       if (location.hash !== "#EnquiryForm") {
         navigate({ pathname: "/", hash: "#EnquiryForm" });
       }
       scrollToDemo();
     }
-    // On other routes, allow <Link> to navigate home. The effect below
-    // retries until the homepage and its demo section have mounted.
   };
 
   useEffect(() => {
@@ -158,7 +150,6 @@ export default function Header() {
 
   return (
     <header className={`accu-header accu-split-glass accu-resizable-navbar${scrolled ? " is-scrolled" : ""}`} ref={headerRef}>
-      {/* ACCUCHAT ANNOUNCEMENT: original continuous marquee and destination */}
       <div className="accu-top-announcement">
         <div className="accu-announcement-marquee">
           <div className="accu-announcement-track">
@@ -183,8 +174,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-
-      {/* Resizable frosted navigation: watches window scrolling, not a demo scroll box */}
       <div className="accu-navbar" id="siteHeader">
         <div className="accu-navbar-container">
           <Link to="/" className="accu-logo-link" onClick={closeAll} aria-label="Accutech ERP Home">
