@@ -59,10 +59,10 @@ export default function ContactUs() {
               </a>
               <a className="ct-contact-card" href="tel:+918091696016">
                 <span className="ct-card-icon"><Phone size={21}/></span>
-                <span><small>CALL OUR TEAM</small><strong>+91-8091696016</strong><em>Also available: +91-8091696017</em></span>
+                <span><small>CALL OUR TEAM</small><strong>+91-8091696016</strong><em><strong>Also available: +91-8091696017</strong></em></span>
                 <ExternalLink size={16} className="ct-external" />
               </a>
-              <a className="ct-contact-card" href="https://wa.me/918091696016" target="_blank" rel="noopener noreferrer">
+              <a className="ct-contact-card" href="https://wa.me/918091696017" target="_blank" rel="noopener noreferrer">
                 <span className="ct-card-icon"><MessageCircle size={21}/></span>
                 <span><small>WHATSAPP</small><strong>Chat with Accutech ERP</strong><em>Start a conversation</em></span>
                 <ExternalLink size={16} className="ct-external" />
